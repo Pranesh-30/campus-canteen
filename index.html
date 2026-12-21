@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Canteen</title>
+<meta name="description" content="Order food from your campus canteen, even offline.">
+<meta name="theme-color" content="#ff6b35">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍛%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>🍛 Campus Canteen</h1>
+    <div class="top-actions">
+      <button id="installBtn" class="install" hidden>Install app</button>
+      <span id="status" class="badge online" role="status">Online</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" class="tab active" data-tab="menu" aria-selected="true">Menu</button>
+    <button role="tab" class="tab" data-tab="cart" aria-selected="false">Cart <span id="cartCount" class="pill" hidden>0</span></button>
+    <button role="tab" class="tab" data-tab="orders" aria-selected="false">Orders</button>
+  </nav>
+</header>
+
+<main>
+  <section id="menu" class="panel active">
+    <div class="filters" id="filters" aria-label="Filter by category"></div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section id="cart" class="panel">
+    <div id="cartList"></div>
+    <div id="checkout" hidden>
+      <div class="total"><span>Total bill</span><strong id="cartTotal">₹0</strong></div>
+      <label for="studentName">Name / Roll No</label>
+      <input id="studentName" type="text" placeholder="e.g. Priya S, 21CS042" autocomplete="name" maxlength="60">
+      <button id="placeOrder" class="primary">Place order</button>
+    </div>
+  </section>
+
+  <section id="orders" class="panel">
+    <div id="orderList"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
